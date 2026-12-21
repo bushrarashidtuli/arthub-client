@@ -14,6 +14,9 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.3",
+    "@next/swc-wasm-web": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
