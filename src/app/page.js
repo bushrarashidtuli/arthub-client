@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 
 const artworks = [
   {
@@ -65,12 +66,12 @@ export default function Home() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
-            <a
+            <Link
               href="/artworks"
               className="rounded-full bg-[#b76e52] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#99583f]"
             >
               Explore artworks ↗
-            </a>
+            </Link>
             <a
               href="/register"
               className="rounded-full border border-[#d9d2c8] px-7 py-4 text-sm font-semibold transition hover:border-[#b76e52]"
@@ -124,12 +125,12 @@ export default function Home() {
               </p>
               <h2 className="mt-2 font-serif text-3xl">Browse by category</h2>
             </div>
-            <a
+            <Link
               href="/artworks"
               className="text-sm font-semibold text-[#b76e52] hover:underline"
             >
               View all artworks ↗
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -158,12 +159,12 @@ export default function Home() {
               Discover pieces that deserve a place in your world.
             </p>
           </div>
-          <a
+          <Link
             href="/artworks"
             className="text-sm font-semibold text-[#b76e52] hover:underline"
           >
             Explore collection ↗
-          </a>
+          </Link>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
