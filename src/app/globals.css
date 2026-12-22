@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../";
 
 :root {
   --background: #faf8f4;
@@ -26,4 +27,278 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ===== ARTWORK DETAILS PAGE ===== */
+
+.artwork-details-page {
+  background: #faf8f4;
+  min-height: 75vh;
+  padding: 55px 0 90px;
+}
+
+.artwork-details-container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+.artwork-back-link {
+  display: inline-block;
+  color: #777168;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 35px;
+  transition: color 0.2s ease;
+}
+
+.artwork-back-link:hover {
+  color: #b76e52;
+}
+
+.artwork-details-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.artwork-details-image-wrapper {
+  background: #eeeae3;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.artwork-details-image {
+  display: block;
+  width: 100%;
+  max-height: 680px;
+  object-fit: contain;
+}
+
+.artwork-details-content {
+  padding: 12px 0;
+}
+
+.artwork-details-category {
+  display: inline-block;
+  color: #b76e52;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.artwork-details-content h1 {
+  font-family: Georgia, serif;
+  color: #292722;
+  font-size: clamp(32px, 4vw, 47px);
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.artwork-details-price {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #b76e52;
+  margin: 0;
+}
+
+.artwork-details-divider {
+  height: 1px;
+  background: #e7e1d8;
+  margin: 27px 0;
+}
+
+.artwork-details-content h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #292722;
+  margin: 0 0 13px;
+}
+
+.artwork-details-description {
+  color: #777168;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.artwork-artist-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.artwork-artist-info img,
+.artwork-artist-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.artwork-artist-avatar {
+  background: #e9ded2;
+  color: #b76e52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.artwork-artist-info div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.artwork-artist-info strong {
+  color: #292722;
+  font-size: 14px;
+}
+
+.artwork-artist-info span {
+  color: #999187;
+  font-size: 12px;
+}
+
+.artwork-purchase-button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px 22px;
+  background: #b76e52;
+  color: #fff;
+  border: 1px solid #b76e52;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.artwork-purchase-button:hover:not(:disabled) {
+  background: #99583f;
+}
+
+.artwork-purchase-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.artwork-payment-note {
+  text-align: center;
+  font-size: 12px;
+  color: #999187;
+  margin-top: 13px;
+}
+
+.artwork-details-error {
+  color: #b44236;
+  background: #f9e9e6;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.artwork-details-loading {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 65px;
+}
+
+.artwork-loading-image {
+  min-height: 450px;
+  background: #eeeae3;
+  animation: artwork-pulse 1.4s infinite;
+}
+
+.artwork-loading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 40px;
+}
+
+.artwork-loading-content div {
+  height: 20px;
+  background: #eeeae3;
+  animation: artwork-pulse 1.4s infinite;
+}
+
+.artwork-loading-content div:first-child {
+  height: 45px;
+  width: 80%;
+}
+
+.artwork-loading-content div:last-child {
+  width: 55%;
+}
+
+@keyframes artwork-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.artwork-details-message {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.artwork-details-message h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #292722;
+}
+
+.artwork-details-message p {
+  color: #777168;
+  margin: 15px 0 25px;
+}
+
+.artwork-details-message button,
+.artwork-details-message a {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 20px;
+  border: 1px solid #b76e52;
+  background: #b76e52;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .artwork-details-page {
+    padding: 35px 0 60px;
+  }
+
+  .artwork-details-grid,
+  .artwork-details-loading {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .artwork-details-image-wrapper,
+  .artwork-loading-image {
+    min-height: 300px;
+    max-height: 500px;
+  }
+
+  .artwork-details-content {
+    padding: 0;
+  }
+
+  .artwork-details-content h1 {
+    font-size: 34px;
+  }
 }
