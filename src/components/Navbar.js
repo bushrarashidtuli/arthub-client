@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -106,6 +105,13 @@ export default function Navbar() {
               </Link>
 
               <Link
+                href="/register/artists"
+                className="text-sm font-semibold text-[#b76e52] hover:text-[#9f5c43]"
+              >
+                Become an Artist
+              </Link>
+
+              <Link
                 href="/register"
                 className="rounded-full bg-[#b76e52] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9f5c43]"
               >
@@ -137,7 +143,9 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={menuOpen}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e9e3d9] text-2xl text-[#292722] hover:bg-[#f0ebe3] md:hidden"
         >
@@ -153,19 +161,11 @@ export default function Navbar() {
               Home
             </Link>
 
-            <Link
-              href="/artworks"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/artworks" onClick={closeMenu} className={linkClass}>
               Browse Artworks
             </Link>
 
-            <Link
-              href="/artists"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/artists" onClick={closeMenu} className={linkClass}>
               Artists
             </Link>
 
@@ -217,11 +217,7 @@ export default function Navbar() {
               </Link>
             )}
 
-            <Link
-              href="/about"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/about" onClick={closeMenu} className={linkClass}>
               About
             </Link>
 
@@ -229,12 +225,16 @@ export default function Navbar() {
 
             {!loading && !user && (
               <div className="flex flex-col gap-3 py-2">
-                <Link
-                  href="/login"
-                  onClick={closeMenu}
-                  className={linkClass}
-                >
+                <Link href="/login" onClick={closeMenu} className={linkClass}>
                   Login
+                </Link>
+
+                <Link
+                  href="/register/artists"
+                  onClick={closeMenu}
+                  className="w-fit rounded-full border border-[#b76e52] px-5 py-2.5 text-sm font-semibold text-[#b76e52] hover:bg-[#f3eee7]"
+                >
+                  Become an Artist
                 </Link>
 
                 <Link
@@ -249,11 +249,7 @@ export default function Navbar() {
 
             {!loading && user && (
               <div className="flex flex-col gap-3 py-2">
-                <Link
-                  href="/profile"
-                  onClick={closeMenu}
-                  className={linkClass}
-                >
+                <Link href="/profile" onClick={closeMenu} className={linkClass}>
                   {user.name} — Profile
                 </Link>
 
